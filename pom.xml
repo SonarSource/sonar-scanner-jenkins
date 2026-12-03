@@ -152,7 +152,7 @@
     <dependency>
       <groupId>org.jenkins-ci.plugins</groupId>
       <artifactId>configurationslicing</artifactId>
-      <version>715.vcc64f669003e</version>
+      <version>700.vd71e4a_3a_c0a_a_</version>
       <optional>true</optional>
     </dependency>
     <dependency>
