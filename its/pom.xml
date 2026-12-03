@@ -19,7 +19,7 @@
 
   <properties>
     <sonar-ws.version>9.9.0.65466</sonar-ws.version>
-    <maven.compiler.release>8</maven.compiler.release>
+    <maven.compiler.release>17</maven.compiler.release>
 
     <license.name>GNU LGPL v3</license.name>
     <license.owner>SonarSource Sàrl</license.owner>
