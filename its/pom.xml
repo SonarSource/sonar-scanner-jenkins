@@ -64,7 +64,7 @@
     <dependency>
       <groupId>org.sonarsource.orchestrator</groupId>
       <artifactId>sonar-orchestrator</artifactId>
-      <version>3.40.0.183</version>
+      <version>6.4.5.4956</version>
       <scope>test</scope>
       <exclusions>
         <exclusion>
