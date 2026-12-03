@@ -22,13 +22,14 @@ jobs:
     permissions:
       id-token: write
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
         with:
           persist_github_token: true
           version: 2026.11.14
-      - uses: SonarSource/ci-github-actions/build-maven@v1
+      - uses: SonarSource/ci-github-actions/build-maven@v2
         with:
           deploy-pull-request: true
           artifactory-reader-role: private-reader
@@ -98,6 +99,7 @@ jobs:
     permissions:
       id-token: write
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
@@ -105,6 +107,6 @@ jobs:
           persist_github_token: true
           cache_save: false
           version: 2026.11.14
-      - uses: SonarSource/ci-github-actions/promote@v1
+      - uses: SonarSource/ci-github-actions/promote@v2
         with:
           promote-pull-request: true
