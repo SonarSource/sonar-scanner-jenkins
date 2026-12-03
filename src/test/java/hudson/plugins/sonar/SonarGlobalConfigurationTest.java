@@ -97,7 +97,7 @@ public class SonarGlobalConfigurationTest extends SonarTestCase {
     mockJenkins(false);
     addCredential("description");
     ListBoxModel boxModel = globalConfiguration.doFillWebhookSecretIdItems("secretId");
-    assertThat(boxModel.iterator()).hasSize(1);
+    assertThat(boxModel).hasSize(1);
     assertThat(boxModel.get(0).value).isEqualTo("secretId");
   }
 
@@ -118,7 +118,7 @@ public class SonarGlobalConfigurationTest extends SonarTestCase {
     addCredential("description");
     mockJenkins(false);
     ListBoxModel boxModel = globalConfiguration.doFillCredentialsIdItems("credentialId");
-    assertThat(boxModel.iterator()).hasSize(1);
+    assertThat(boxModel).hasSize(1);
     assertThat(boxModel.get(0).value).isEqualTo("credentialId");
   }
 
