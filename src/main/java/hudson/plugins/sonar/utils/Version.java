@@ -24,7 +24,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Version implements Comparable<Version> {
-  private String versionStr;
+  private final String versionStr;
   private int[] parts;
 
   public Version(String version) {
