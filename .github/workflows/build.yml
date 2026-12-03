@@ -34,7 +34,7 @@ jobs:
           artifactory-reader-role: private-reader
           artifactory-deployer-role: qa-deployer
           sonar-platform: none
-          maven-args: -DforkCount=4
+          maven-args: -Pcoverage -DforkCount=4
 
       - name: Upload build artifacts for SonarQube
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
