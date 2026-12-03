@@ -3,6 +3,10 @@
   "extends": [
     "local>SonarSource/renovate-config"
   ],
+  "ignorePaths": [
+    "its/projects/**",
+    "**/src/test/resources/**"
+  ],
   "packageRules": [
     {
       "description": "Create a separate PR for each major dependency update",
