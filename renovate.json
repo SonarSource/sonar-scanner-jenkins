@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>SonarSource/renovate-config"
+  ],
+  "ignorePaths": [
+    "its/projects/**",
+    "**/src/test/resources/**"
+  ],
+  "packageRules": [
+    {
+      "description": "Create a separate PR for each major dependency update",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": null
+    }
+  ]
+}
