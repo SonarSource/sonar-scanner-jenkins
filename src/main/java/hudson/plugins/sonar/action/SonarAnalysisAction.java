@@ -36,9 +36,9 @@ import org.kohsuke.stapler.export.ExportedBean;
 public class SonarAnalysisAction extends InvisibleAction {
   private static final Set<String> ALLOWED_URL_SCHEMES = Set.of("http", "https");
 
-  private String installationName;
-  private String installationUrl;
-  private String credentialsId;
+  private final String installationName;
+  private final String installationUrl;
+  private final String credentialsId;
   private String ceTaskId;
   // Dashboard URL
   private String url;

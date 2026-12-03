@@ -48,7 +48,7 @@ public class SonarInstallation implements Serializable {
   /**
    * @since 2.10
    */
-  private String webhookSecretId;
+  private final String webhookSecretId;
 
   /**
    * @deprecated since 2.9 replaced by {@link #credentialsId}
@@ -59,7 +59,7 @@ public class SonarInstallation implements Serializable {
   /**
    * @since 1.5
    */
-  private String mojoVersion;
+  private final String mojoVersion;
 
   // command line arguments
   private final String additionalProperties;
