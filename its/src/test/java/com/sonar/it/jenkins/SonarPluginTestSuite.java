@@ -23,8 +23,8 @@ import com.google.common.net.UrlEscapers;
 import com.sonar.it.jenkins.utility.JenkinsUtils;
 import com.sonar.it.jenkins.utility.InstallableScannerVersionsProvider;
 import com.sonar.it.jenkins.utility.InstallableScannerVersionsProvider.InstallableScannerVersions;
-import com.sonar.orchestrator.Orchestrator;
-import com.sonar.orchestrator.build.SynchronousAnalyzer;
+import com.sonar.orchestrator.junit4.OrchestratorRule;
+import com.sonar.orchestrator.server.SynchronousAnalyzer;
 import com.sonar.orchestrator.container.Server;
 import com.sonar.orchestrator.http.HttpMethod;
 import com.sonar.orchestrator.locator.FileLocation;
@@ -65,7 +65,7 @@ public class SonarPluginTestSuite extends AbstractJUnitTest {
   protected final File jsFolder = new File("projects", "js");
 
   @ClassRule
-  public static final Orchestrator ORCHESTRATOR = Orchestrator.builderEnv()
+  public static final OrchestratorRule ORCHESTRATOR = OrchestratorRule.builderEnv()
     .setSonarVersion(requireNonNull(System.getProperty("sonar.runtimeVersion"), "Please set system property sonar.runtimeVersion"))
     // Disable webhook url validation
     .setServerProperty("sonar.validateWebhooks", Boolean.FALSE.toString())

@@ -23,10 +23,11 @@ import com.google.common.base.Function;
 import com.sonar.it.jenkins.FilesystemScm;
 import com.sonar.it.jenkins.MSBuildScannerInstallation;
 import com.sonar.it.jenkins.SonarScannerInstallation;
-import com.sonar.orchestrator.Orchestrator;
+import com.sonar.orchestrator.junit4.OrchestratorRule;
 import com.sonar.orchestrator.container.Server;
-import com.sonar.orchestrator.version.Version;
+import com.sonar.orchestrator.util.Version;
 import java.io.File;
+import java.nio.file.Path;
 import java.io.IOException;
 import java.time.Duration;
 import org.apache.commons.io.FileUtils;
@@ -125,7 +126,7 @@ public class JenkinsUtils {
     return this;
   }
 
-  public JenkinsUtils addSonarMavenBuildStep(Orchestrator orchestrator) {
+  public JenkinsUtils addSonarMavenBuildStep(OrchestratorRule orchestrator) {
     findElement(buttonByText("Add build step")).click();
     findElement(buttonByText("Invoke top-level Maven targets")).click();
     setTextValue(findElement(driver, By.xpath("(//input[@name='_.targets'])[2]")), getMavenParams(orchestrator));
@@ -273,11 +274,11 @@ public class JenkinsUtils {
     return this;
   }
 
-  public JenkinsUtils configureSonarInstallation(Orchestrator orchestrator) {
+  public JenkinsUtils configureSonarInstallation(OrchestratorRule orchestrator) {
     return configureSonarInstallation(orchestrator, orchestrator.getServer().getUrl());
   }
 
-  public JenkinsUtils configureSonarInstallation(Orchestrator orchestrator, String serverUrl) {
+  public JenkinsUtils configureSonarInstallation(OrchestratorRule orchestrator, String serverUrl) {
     CredentialsPage mc = new CredentialsPage(jenkins, ManagedCredentials.DEFAULT_DOMAIN);
     addCredential(mc, "sonarqube-token", generateToken(orchestrator));
     addCredential(mc, "global_webhook_secret", "very_secret_secret");
@@ -329,7 +330,7 @@ public class JenkinsUtils {
 
   }
 
-  public void configureDefaultQG(Orchestrator orchestrator) {
+  public void configureDefaultQG(OrchestratorRule orchestrator) {
     WsClient wsClient = createWsClient(orchestrator);
     Qualitygates.ListWsResponse qualityGates = wsClient.qualitygates().list(new ListRequest());
     assertThat(qualityGates.getQualitygatesList().size()).isPositive();
@@ -342,13 +343,13 @@ public class JenkinsUtils {
     System.out.println("Set default QG: " + name);
   }
 
-  public String generateToken(Orchestrator orchestrator) {
+  public String generateToken(OrchestratorRule orchestrator) {
     WsClient wsClient = createWsClient(orchestrator);
     UserTokens.GenerateWsResponse generate = wsClient.userTokens().generate(new GenerateRequest().setName("token" + tokenCounter++));
     return generate.getToken();
   }
 
-  private WsClient createWsClient(Orchestrator orchestrator) {
+  private WsClient createWsClient(OrchestratorRule orchestrator) {
     return WsClientFactories.getDefault().newClient(HttpConnector.newBuilder()
       .url(orchestrator.getServer().getUrl())
       .credentials(Server.ADMIN_LOGIN, Server.ADMIN_PASSWORD)
@@ -368,7 +369,7 @@ public class JenkinsUtils {
     return job.scheduleBuild().waitUntilFinished(240);
   }
 
-  private String getMavenParams(Orchestrator orchestrator) {
+  private String getMavenParams(OrchestratorRule orchestrator) {
     Version serverVersion = orchestrator.getServer().version();
 
     if (serverVersion.isGreaterThanOrEquals(5, 3)) {
@@ -445,7 +446,7 @@ public class JenkinsUtils {
     assertThat(findElement(status, By.className("badge-success"))).isNotNull();
   }
 
-  public JenkinsUtils configureMSBuild(Orchestrator orchestrator) {
+  public JenkinsUtils configureMSBuild(OrchestratorRule orchestrator) {
     String msbuildPath = orchestrator.getConfiguration().getString("MSBUILD_PATH");
     if (msbuildPath == null) {
       throw new RuntimeException("Please configure MSBUILD_PATH");
@@ -457,14 +458,14 @@ public class JenkinsUtils {
     return this;
   }
 
-  public JenkinsUtils configureMaven(Orchestrator orchestrator) {
-    File mavenHome = orchestrator.getConfiguration().fileSystem().mavenHome();
+  public JenkinsUtils configureMaven(OrchestratorRule orchestrator) {
+    Path mavenHome = orchestrator.getConfiguration().fileSystem().mavenHome();
     if (mavenHome == null) {
       throw new RuntimeException("Please configure MAVEN_HOME");
     }
     MavenInstallation maven = ToolInstallation.addTool(jenkins, MavenInstallation.class);
     maven.name.set("Maven local");
-    maven.installedIn(mavenHome.getAbsolutePath());
+    maven.installedIn(mavenHome.toAbsolutePath().toString());
     maven.getPage().save();
     return this;
   }
