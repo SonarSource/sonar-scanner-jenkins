@@ -6,7 +6,7 @@
   <parent>
     <groupId>org.sonarsource.parent</groupId>
     <artifactId>parent</artifactId>
-    <version>86.0.0.3040</version>
+    <version>88.0.0.3367</version>
     <relativePath/>
   </parent>
 
@@ -76,8 +76,7 @@
     </dependency>
     <dependency>
       <groupId>com.squareup.okhttp3</groupId>
-      <artifactId>okhttp</artifactId>
-      <version>4.12.1</version>
+      <artifactId>okhttp-jvm</artifactId>
       <scope>test</scope>
     </dependency>
     
@@ -104,6 +103,13 @@
 
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>com.squareup.okhttp3</groupId>
+        <artifactId>okhttp-bom</artifactId>
+        <version>5.5.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
       <dependency>
         <!-- fixes jackson-databind CVE-2026-91776 / CVE-2026-91777 brought by acceptance-test-harness -->
         <groupId>com.fasterxml.jackson</groupId>

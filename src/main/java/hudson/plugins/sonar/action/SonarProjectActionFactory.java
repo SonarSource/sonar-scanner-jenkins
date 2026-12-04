@@ -45,7 +45,7 @@ import jenkins.model.TransientActionFactory;
  * We don't use {@link TransientProjectActionFactory} because it appears to be cached and requires Jenkins to restart.
  */
 public class SonarProjectActionFactory extends TransientActionFactory<Job> {
-  private SQProjectResolver resolver;
+  private final SQProjectResolver resolver;
 
   public SonarProjectActionFactory() {
     resolver = new SQProjectResolver(new HttpClient(OkHttpClientSingleton.getInstance()));

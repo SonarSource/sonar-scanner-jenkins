@@ -99,7 +99,7 @@ public class WaitForQualityGateStep extends Step implements Serializable {
   private String taskId;
   private String installationName;
   private String serverUrl;
-  private boolean abortPipeline;
+  private final boolean abortPipeline;
   private String credentialsId;
   private String webhookSecretId;
 
@@ -166,7 +166,7 @@ public class WaitForQualityGateStep extends Step implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private WaitForQualityGateStep step;
+    private final WaitForQualityGateStep step;
     String dashboardUrl;
 
     public Execution(WaitForQualityGateStep step, StepContext context) {

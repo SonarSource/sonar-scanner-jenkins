@@ -14,6 +14,19 @@
         "major"
       ],
       "groupName": null
+    },
+    {
+      "description": "Keep the javax.activation namespace while replacing the excluded javax.activation dependency",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "jakarta.activation:jakarta.activation-api"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ]
 }

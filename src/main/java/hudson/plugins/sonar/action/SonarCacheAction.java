@@ -33,7 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 public class SonarCacheAction extends InvisibleAction {
-  private Map<String, ProjectInformation> infoByTaskId;
+  private final Map<String, ProjectInformation> infoByTaskId;
   private Long lastRequest;
   private List<ProjectInformation> lastProjInfo;
 
