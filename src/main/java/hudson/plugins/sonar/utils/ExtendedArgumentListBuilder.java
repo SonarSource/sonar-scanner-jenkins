@@ -27,8 +27,8 @@ import org.apache.commons.lang3.StringUtils;
  * @since 1.3.1
  */
 public class ExtendedArgumentListBuilder {
-  private boolean unix;
-  private ArgumentListBuilder builder;
+  private final boolean unix;
+  private final ArgumentListBuilder builder;
 
   public ExtendedArgumentListBuilder(ArgumentListBuilder builder, boolean unix) {
     this.builder = builder;

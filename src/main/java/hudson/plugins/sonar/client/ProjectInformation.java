@@ -31,7 +31,7 @@ public class ProjectInformation extends InvisibleAction {
   static final String WARN_MESSAGE = "Warning";
   static final String UNKNOWN_MESSAGE = "N/A";
   
-  private long created;
+  private final long created;
   private String[] errors;
   private String name;
   private String url;
