@@ -6,7 +6,7 @@
     <groupId>org.jenkins-ci.plugins</groupId>
     <artifactId>plugin</artifactId>
     <!-- See https://github.com/jenkinsci/plugin-pom/releases -->
-    <version>5.9</version>
+    <version>6.2250.va_d01d559a_209</version>
     <relativePath />
   </parent>
 
