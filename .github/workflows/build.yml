@@ -28,7 +28,7 @@ jobs:
       - uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
         with:
           persist_github_token: true
-          version: 2026.12.3
+          version: 2026.12.5
       - uses: SonarSource/ci-github-actions/build-maven@v2
         with:
           deploy-pull-request: true
@@ -65,7 +65,7 @@ jobs:
       - uses: step-security/mise-action@0b7e97d1c09b90582cd9b8298da4c13f6b273d5b # v5.3.0
         with:
           persist_github_token: true
-          version: 2026.12.3
+          version: 2026.12.5
 
       - name: Download build artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -106,7 +106,7 @@ jobs:
         with:
           persist_github_token: true
           cache_save: false
-          version: 2026.12.3
+          version: 2026.12.5
       - uses: SonarSource/ci-github-actions/promote@v2
         with:
           promote-pull-request: true
