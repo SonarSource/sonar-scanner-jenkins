@@ -1,0 +1,46 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
+  <!-- the dialog renders its body on demand with only it and dialogId, so set the variables of the body inside it -->
+  <l:dialog title="${%SonarQube analyses}">
+    <div class="sonar-quality-gates">
+      <table class="jenkins-table jenkins-table--small">
+        <thead>
+          <tr>
+            <th class="jenkins-table__cell--tight"/>
+            <th>${%Project}</th>
+            <th>${%Quality gate}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <j:forEach var="project" items="${it.projects}">
+            <tr>
+              <td class="jenkins-table__cell--tight jenkins-table__icon">
+                <div class="jenkins-table__cell__button-wrapper">
+                  <l:icon src="${it.getIconClassName(project)}"/>
+                </div>
+              </td>
+              <td>
+                <a class="jenkins-table__link" href="${project.url}" target="_blank" rel="noopener noreferrer">
+                  ${project.projectName ?: project.url}
+                </a>
+              </td>
+              <td>${it.getStatusText(project)}</td>
+            </tr>
+          </j:forEach>
+        </tbody>
+      </table>
+    </div>
+  </l:dialog>
+
+  <button type="button"
+          class="jenkins-details__item"
+          data-type="dialog-opener"
+          data-dialog-id="${dialogId}">
+    <div class="jenkins-details__item__icon">
+      <l:icon src="${it.iconClassName}" />
+    </div>
+    <span>
+      ${it.displayName}
+    </span>
+  </button>
+</j:jelly>

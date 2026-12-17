@@ -19,19 +19,22 @@
  */
 package hudson.plugins.sonar.action;
 
+import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.Extension;
 import hudson.model.Job;
 import hudson.plugins.sonar.Messages;
 import hudson.plugins.sonar.client.ProjectInformation;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import jenkins.model.details.Detail;
 import jenkins.model.details.DetailFactory;
 
 /**
- * Shows the quality gate status of the SonarQube projects analyzed by the last completed build in the details of the
- * job page.
+ * Shows the SonarQube analysis of the last completed build in the details of the job page: a link to the SonarQube
+ * dashboard named with the quality gate status. When the build analyzed several projects, see
+ * {@link QualityGatesDetail}.
  */
 public class QualityGateDetail extends Detail {
   private final ProjectInformation project;
@@ -43,6 +46,23 @@ public class QualityGateDetail extends Detail {
 
   @Override
   public String getIconClassName() {
+    return iconClassName(project);
+  }
+
+  @Override
+  public String getDisplayName() {
+    if (project.getStatus() == null) {
+      return Messages.SonarAction_Sonar();
+    }
+    return Messages.QualityGateDetail_DisplayName(statusText(project));
+  }
+
+  @Override
+  public String getLink() {
+    return project.getUrl();
+  }
+
+  static String iconClassName(ProjectInformation project) {
     String status = project.getStatus();
     if (status == null) {
       return "symbol-status-nobuilt";
@@ -59,18 +79,15 @@ public class QualityGateDetail extends Detail {
     }
   }
 
-  @Override
-  public String getDisplayName() {
+  /**
+   * @return the quality gate status, with the server-side processing status unless it succeeded
+   */
+  static String statusText(ProjectInformation project) {
     String ceStatus = project.getCeStatus();
     if (ceStatus != null && !"success".equals(ceStatus)) {
-      return Messages.QualityGateDetail_DisplayNameWithProcessing(project.getProjectName(), project.getBadgeStatus(), ceStatus);
+      return Messages.QualityGateDetail_StatusWithProcessing(project.getBadgeStatus(), ceStatus);
     }
-    return Messages.QualityGateDetail_DisplayName(project.getProjectName(), project.getBadgeStatus());
-  }
-
-  @Override
-  public String getLink() {
-    return project.getUrl();
+    return project.getBadgeStatus();
   }
 
   @Extension
@@ -83,11 +100,40 @@ public class QualityGateDetail extends Detail {
     @NonNull
     @Override
     public List<? extends Detail> createFor(@NonNull Job target) {
-      SonarProjectPageAction action = target.getAction(SonarProjectPageAction.class);
-      if (action == null) {
+      List<ProjectInformation> projects = projectsOf(target);
+      if (projects.isEmpty()) {
         return List.of();
       }
-      return action.getProjects().stream().map(project -> new QualityGateDetail(target, project)).toList();
+      if (projects.size() == 1) {
+        return List.of(new QualityGateDetail(target, projects.get(0)));
+      }
+      return List.of(new QualityGatesDetail(target, projects));
+    }
+
+    /**
+     * @return the projects with their quality gate, or when SonarQube couldn't be reached, the dashboards of the
+     *     analyses without a status
+     */
+    private static List<ProjectInformation> projectsOf(Job<?, ?> job) {
+      SonarProjectPageAction page = job.getAction(SonarProjectPageAction.class);
+      if (page != null) {
+        return page.getProjects();
+      }
+      List<ProjectInformation> projects = new ArrayList<>();
+      for (SonarProjectIconAction action : job.getActions(SonarProjectIconAction.class)) {
+        String url = dashboardOf(action);
+        if (url != null) {
+          ProjectInformation project = new ProjectInformation();
+          project.setUrl(url);
+          projects.add(project);
+        }
+      }
+      return projects;
+    }
+
+    @CheckForNull
+    private static String dashboardOf(SonarProjectIconAction action) {
+      return action.getBuildInfo() != null ? action.getBuildInfo().getUrl() : null;
     }
   }
 }
