@@ -139,7 +139,7 @@
         <!-- fixes CVE-2026-59171 brought by acceptance-test-harness -->
         <groupId>org.json</groupId>
         <artifactId>json</artifactId>
-        <version>20260814</version>
+        <version>20261213</version>
       </dependency>
       <dependency>
         <groupId>com.browserup</groupId>
