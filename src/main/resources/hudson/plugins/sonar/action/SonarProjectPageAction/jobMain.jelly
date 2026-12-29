@@ -1,8 +1,10 @@
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form">
+	<!-- The new job page shows the quality gates as details, see QualityGateDetail -->
+	<l:userExperimentalFlag var="newJobPage" flagClassName="jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag"/>
 	<j:set var="projects" value="${it.getProjects()}" />
 	
-	<j:if test="${!empty(projects)}">
+	<j:if test="${!newJobPage and !empty(projects)}">
 	  
 	  <link rel="stylesheet" type="text/css" href="${rootURL}/plugin/sonar/css/project_info.css" />
 	  <h2>SonarQube Quality Gate</h2>

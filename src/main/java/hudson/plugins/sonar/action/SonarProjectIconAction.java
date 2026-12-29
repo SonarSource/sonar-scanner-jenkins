@@ -24,6 +24,7 @@ import hudson.model.ProminentProjectAction;
 import hudson.plugins.sonar.Messages;
 import hudson.plugins.sonar.SonarPlugin;
 import jenkins.model.Jenkins;
+import jenkins.model.experimentalflags.UserExperimentalFlag;
 
 /**
  * {@link ProminentProjectAction} that allows user to go to the Sonar Dashboard.
@@ -42,12 +43,25 @@ public final class SonarProjectIconAction implements ProminentProjectAction {
     this.buildInfo = buildInfo;
   }
 
+  /**
+   * @return the SonarQube mark, or {@code null} on the new job page, which shows the analyses as one detail instead,
+   *     see {@link QualityGateDetail}
+   */
   @Override
   public String getIconFileName() {
+    if (isNewJobPage()) {
+      return null;
+    }
     PluginWrapper wrapper = Jenkins.getInstanceOrNull().getPluginManager()
       .getPlugin(SonarPlugin.class);
     return "/plugin/" + wrapper.getShortName() + "/images/SonarQube_Mark.png";
   }
+
+  private static boolean isNewJobPage() {
+    return Boolean.TRUE.equals(UserExperimentalFlag.getFlagValueForCurrentUser(NEW_JOB_PAGE_FLAG));
+  }
+
+  private static final String NEW_JOB_PAGE_FLAG = "jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag";
 
   @Override
   public String getDisplayName() {
