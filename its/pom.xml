@@ -128,10 +128,15 @@
         <version>4.5.14</version>
       </dependency>
       <dependency>
-        <!-- fixes jackson-databind CVE-2026-91776 / CVE-2026-91777 brought by acceptance-test-harness -->
+        <!-- CVE-2026-102554 in the acceptance test harness dependency graph -->
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>33.7.2-jre</version>
+      </dependency>
+      <dependency>
         <groupId>com.fasterxml.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
-        <version>2.22.4</version>
+        <version>2.23.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
